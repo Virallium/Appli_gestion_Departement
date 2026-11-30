@@ -23,6 +23,13 @@
         <p>Gérez les versets bibliques que vous souhaitiez rajouter à la base de données du cénacle.</p>
     </div>
 {% endblock headercontent %}
+{% block gest-active %}
+    <div class="admin-options">
+        <a href="{% url 'admin_membres' %}" class="option" >Gérer les Membres</a>
+        <a href="{% url 'admin_activites' %}" class="option ">Gérer les Activités</a>
+        <a href="{% url 'admin_versets' %}" class="option active">Gérer les Versets Bibliques</a>
+    </div>
+{% endblock gest-active %}
 {% block sections %}
     <section class="admin-dashboard">
         <div class="admin-content">
@@ -32,9 +39,7 @@
         <dialog>
             <form enctype="multipart/form-data" method="POST">
                 {% csrf_token %}
-                <div id="close"><i class="fa-solid fa-x"></i></div>
-                 <div class="logo"><img src="{% static 'photos/logo.jpg' %}" alt="logo"></div>            
-                {{form.as_p}}
+                {{ form.as_p }}
                 <button type="submit">Enregistrer</button>
             </form>
         </dialog>

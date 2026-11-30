@@ -358,6 +358,60 @@ swiper-slide h3 span span { color: var(--gold-300); font-weight: 600; }
 .down a { color: var(--gold-600); font-weight: 600; }
 .down p { color: var(--muted); }
 
+/* Aucune activité : carte vide soignée.
+   `.boxs > p:only-child` fait fonctionner aussi l'ancien <p> tout simple. */
+.empty-state,
+.boxs > p:only-child {
+  flex: 1 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  border: 2px dashed var(--gold-300);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 166, 74, .16), transparent 60%),
+    var(--surface);
+}
+.boxs > p:only-child::before {
+  content: "📅";
+  width: 72px; height: 72px;
+  display: grid; place-items: center;
+  margin-bottom: .4rem;
+  border-radius: 50%;
+  background: var(--primary-50);
+  font-size: 1.9rem;
+}
+.empty-icon {
+  width: 72px; height: 72px;
+  display: grid; place-items: center;
+  margin-bottom: .4rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-50), var(--surface-2));
+  color: var(--gold-600);
+  font-size: 1.7rem;
+  box-shadow: 0 0 0 8px rgba(212, 166, 74, .12);
+  animation: float 3s ease-in-out infinite;
+}
+.empty-state h3 { font-size: 1.2rem; color: var(--primary-900); }
+.empty-state p { max-width: 420px; font-size: .95rem; }
+.empty-btn {
+  margin-top: .8rem;
+  padding: .7rem 1.5rem;
+  border-radius: 999px;
+  background: var(--primary-600);
+  color: #fff;
+  font-weight: 600;
+  font-size: .9rem;
+  box-shadow: 0 8px 20px rgba(47, 53, 151, .28);
+  transition: var(--transition);
+}
+.empty-btn:hover { transform: translateY(-2px); background: var(--primary-700); }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
 /* ---------- 7. Commission (tableau) ---------- */
 .commission h2 { margin-bottom: 2rem; }
 .commission table {
@@ -436,6 +490,7 @@ swiper-slide h3 span span { color: var(--gold-300); font-weight: 600; }
   align-items: center;
   gap: 1rem;
   text-align: center;
+  margin-top: 3rem;
 }
 .avis .Avistxt { color: var(--muted); max-width: 560px; }
 .aviscontent {
@@ -491,7 +546,10 @@ swiper-slide h3 span span { color: var(--gold-300); font-weight: 600; }
 }
 
 /* ---------- 10. Membres ---------- */
-.exclusivemembers { text-align: center; }
+.exclusivemembers {
+   text-align: center;
+   margin-top: 2rem;
+}
 .members {
   display: flex;
   flex-wrap: wrap;

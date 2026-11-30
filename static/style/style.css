@@ -546,7 +546,10 @@ swiper-slide h3 span span { color: var(--gold-300); font-weight: 600; }
 }
 
 /* ---------- 10. Membres ---------- */
-.exclusivemembers { text-align: center; }
+.exclusivemembers {
+   text-align: center;
+   margin-top: 2rem;
+}
 .members {
   display: flex;
   flex-wrap: wrap;

@@ -1,6 +1,9 @@
 {% extends "admin/baseAdmin.html" %}
 {% load static %}
 {% block title%}Membres enregistres{% endblock title %}
+{% block csslink %}
+    <link rel="stylesheet" href="{% static 'style/admin/activites_admin.css' %}">
+{% endblock csslink %}
 {% block aside %}
     <nav>
         <div class="logo"><img src="{% static 'photos/logo.jpg' %}" alt=""></div>
@@ -13,6 +16,13 @@
         <div class="add"><i class="fa-solid fa-plus"></i></div>
     </nav>
 {% endblock aside %}
+{% block gest-active %}
+    <div class="admin-options">
+        <a href="{% url 'admin_membres' %}" class="option" >Gérer les Membres</a>
+        <a href="{% url 'admin_activites' %}" class="option active">Gérer les Activités</a>
+        <a href="{% url 'admin_versets' %}" class="option">Gérer les Versets Bibliques</a>
+    </div>
+{% endblock gest-active %}
 {% block sections %}
     {% if messages %}
         {% for message in messages  %}

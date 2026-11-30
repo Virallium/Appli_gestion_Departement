@@ -1,0 +1,476 @@
+/* ==========================================================
+   administrateur.css : tableau de bord administrateur
+   À placer dans static/style/admin/administrateur.css.
+   Thème identique au reste du site : indigo + or sur ivoire.
+   Fichier autonome (header.css / footer.css ne sont pas chargés ici).
+   ========================================================== */
+
+:root {
+  --primary-50: #eef0ff;
+  --primary-100: #dfe3ff;
+  --primary-500: #3d44b8;
+  --primary-600: #2f3597;
+  --primary-700: #242a78;
+  --primary-900: #151a4a;
+  --gold-300: #ecd08a;
+  --gold-500: #d4a64a;
+  --gold-600: #b98a30;
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f4f0e8;
+  --border: #e8e2d6;
+  --ink: #1f2340;
+  --muted: #6b6f8a;
+  --danger: #b4233a;
+  --radius: 20px;
+  --shadow-sm: 0 1px 2px rgba(31, 35, 64, .06);
+  --shadow-md: 0 10px 28px rgba(31, 35, 64, .09);
+  --shadow-lg: 0 24px 52px rgba(31, 35, 64, .16);
+  --transition: .3s cubic-bezier(.4, 0, .2, 1);
+  --side-w: 84px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; border-radius: 8px; }
+
+main { display: flex; min-height: 100vh; }
+
+/* ---------- Barre latérale (icônes) ---------- */
+main > nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  width: var(--side-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.4rem 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 166, 74, .22), transparent 50%),
+    linear-gradient(180deg, var(--primary-700), var(--primary-900));
+  border-right: 3px solid var(--gold-500);
+  box-shadow: 6px 0 24px rgba(21, 26, 74, .25);
+}
+main > nav .logo img {
+  width: 52px; height: 52px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--gold-300);
+}
+main > nav ul { display: flex; flex-direction: column; gap: .9rem; }
+main > nav ul li a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, .75);
+  background: rgba(255, 255, 255, .08);
+  border-radius: 16px;
+  transition: var(--transition);
+}
+main > nav ul li a span { display: grid; place-items: center; }
+main > nav ul li a:hover { color: #fff; background: rgba(255, 255, 255, .18); transform: translateX(3px); }
+main > nav ul li a.active {
+  color: var(--primary-900);
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-300));
+  box-shadow: 0 8px 18px rgba(212, 166, 74, .45);
+}
+/* info-bulles : le HTML n'a que des icônes */
+main > nav ul li a::after {
+  position: absolute;
+  left: calc(100% + 14px);
+  padding: .35rem .8rem;
+  font-size: .8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--primary-900);
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition: var(--transition);
+}
+main > nav ul li:nth-child(1) a::after { content: "Membres"; }
+main > nav ul li:nth-child(2) a::after { content: "Activités"; }
+main > nav ul li:nth-child(3) a::after { content: "Versets"; }
+main > nav ul li:nth-child(4) a::after { content: "Tableau de bord"; }
+main > nav ul li a:hover::after, main > nav ul li a:focus-visible::after { opacity: 1; transform: none; }
+
+/* ---------- Zone de droite ---------- */
+.right { flex: 1; min-width: 0; margin-left: var(--side-w); }
+
+/* Bandeau de bienvenue */
+.right > .content {
+  position: relative;
+  overflow: hidden;
+  padding: 3.5rem clamp(1.2rem, 4vw, 3rem) 5.5rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(212, 166, 74, .30), transparent 40%),
+    linear-gradient(135deg, var(--primary-600), var(--primary-900));
+}
+.right > .content::before {
+  content: "";
+  position: absolute;
+  width: 420px; height: 420px;
+  right: -140px; bottom: -230px;
+  border: 1px solid rgba(236, 208, 138, .3);
+  border-radius: 50%;
+}
+.right > .content h1 {
+  position: relative;
+  max-width: 760px;
+  padding-bottom: .9rem;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.right > .content h1::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 64px; height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+}
+.right > .content > p { position: relative; max-width: 620px; margin-top: 1rem; color: rgba(255, 255, 255, .85); }
+
+.admin-options { position: relative; display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+.admin-options .option {
+  padding: .75rem 1.4rem;
+  font-size: .92rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: var(--transition);
+}
+.admin-options .option:hover { color: var(--primary-900); background: var(--gold-300); border-color: var(--gold-300); transform: translateY(-2px); }
+.admin-options .option:first-child { color: var(--primary-900); background: linear-gradient(135deg, var(--gold-500), var(--gold-300)); border-color: transparent; }
+
+/* ---------- Tableau de bord ---------- */
+.admin-dashboard {
+  max-width: 1280px;
+  margin: -3rem auto 0;
+  padding: 0 clamp(1.2rem, 4vw, 3rem) 4rem;
+  position: relative;
+}
+
+.admin-content {
+  padding: 1.6rem 1.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--gold-500);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+.admin-content h2 { font-size: 1.3rem; color: var(--primary-700); }
+.admin-content p { margin-top: .3rem; color: var(--muted); }
+
+/* sections : fonctionne aussi bien à plat qu'imbriquées (voir note HTML) */
+.membres, .activites, .versets { margin-top: 2.6rem; }
+.membres > h2, .activites > h2, .versets > h2 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-bottom: 1.3rem;
+  font-size: 1.4rem;
+  color: var(--primary-700);
+}
+.membres > h2::before, .activites > h2::before, .versets > h2::before {
+  content: "";
+  width: 6px; height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--gold-500), var(--gold-300));
+}
+
+/* ---------- Grille de cartes ---------- */
+/* sélecteurs renforcés : media.css impose .box { width: … } pour l'accueil */
+.card {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 1.4rem;
+}
+.card .box {
+  width: auto;
+  display: flex;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+.card .box:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--gold-300); }
+
+.card .box .contents {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+}
+.card .box h3 { font-size: 1.08rem; line-height: 1.35; color: var(--primary-900); }
+.card .box .contents > p { font-size: .88rem; color: var(--muted); overflow-wrap: anywhere; }
+.card .box .contents > p:nth-of-type(1) { font-weight: 500; color: var(--ink); }
+
+/* photo / illustration en tête de carte (le HTML la place après le texte) */
+.card .box .contents > img,
+.card .box .contents > span {
+  order: -1;
+  width: 100%;
+  height: 150px;
+  margin: -1.4rem -1.4rem .9rem;
+  width: calc(100% + 2.8rem);
+  max-width: none;
+  object-fit: cover;
+}
+.card .box .contents > span {            /* pas de photo */
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, .5), transparent 45%),
+    linear-gradient(135deg, var(--primary-100), var(--gold-300));
+}
+
+/* boutons supprimer / modifier */
+.icon_btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-top: auto;
+  padding-top: .9rem;
+  border-top: 1px dashed var(--border);
+}
+.icon_btns i {
+  display: grid;
+  place-items: center;
+  width: 36px; height: 36px;
+  font-size: .85rem;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+.icon_btns i.fa-pencil { color: var(--primary-600); background: var(--primary-50); }
+.icon_btns i.fa-pencil:hover { color: #fff; background: var(--primary-600); transform: scale(1.1); }
+.icon_btns i.fa-trash { color: var(--danger); background: #fdecef; }
+.icon_btns i.fa-trash:hover { color: #fff; background: var(--danger); transform: scale(1.1); }
+
+/* messages « Aucun … à afficher » */
+.card > p {
+  grid-column: 1 / -1;
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--primary-700);
+  background: var(--surface);
+  border: 2px dashed var(--gold-300);
+  border-radius: var(--radius);
+}
+
+/* ==========================================================
+   Pages « formulaire » (admin_membres, admin_activites, admin_versets)
+   ========================================================== */
+
+/* bouton « + » en bas de la barre latérale */
+main > nav .add {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px; height: 52px;
+  margin-top: auto;
+  font-size: 1.1rem;
+  color: var(--primary-900);
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--gold-500), var(--gold-300));
+  border-radius: 50%;
+  box-shadow: 0 8px 18px rgba(212, 166, 74, .45);
+  transition: var(--transition);
+}
+main > nav .add:hover { transform: rotate(90deg) scale(1.08); box-shadow: 0 12px 24px rgba(212, 166, 74, .6); }
+
+/* messages Django (<div class="message">) */
+.right > .message {
+  max-width: 760px;
+  margin: 2rem auto 0;
+  padding: .9rem 1.2rem .9rem 1.4rem;
+  font-weight: 500;
+  color: var(--primary-700);
+  background: var(--primary-50);
+  border-left: 5px solid var(--gold-500);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.right > .message + .message { margin-top: .7rem; }
+
+/* carte du formulaire */
+.right > .container {
+  max-width: 760px;
+  margin: 2.5rem auto 4rem;
+  padding: 2.2rem clamp(1.2rem, 4vw, 2.4rem) 2.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--gold-500);
+  border-radius: 28px;
+  box-shadow: var(--shadow-md);
+}
+.right > .content + .container,
+.right > .content + .message { position: relative; }
+.right > .content + .container { margin-top: -3rem; }   /* si le bandeau de bienvenue est affiché */
+
+.container > h2 {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-bottom: 1.6rem;
+  font-size: 1.5rem;
+  color: var(--primary-700);
+}
+.container > h2::before {
+  content: "";
+  width: 6px; height: 30px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--gold-500), var(--gold-300));
+}
+
+/* champs générés par {{ form.as_p }} */
+.container form { display: flex; flex-direction: column; gap: 1.1rem; }
+.container form p { display: flex; flex-direction: column; gap: .45rem; }
+.container form label {
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--primary-700);
+}
+.container form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.container form textarea,
+.container form select {
+  width: 100%;
+  padding: .85rem 1.05rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.container form textarea { min-height: 140px; resize: vertical; }
+.container form input:hover, .container form textarea:hover, .container form select:hover { border-color: var(--gold-300); }
+.container form input:focus, .container form textarea:focus, .container form select:focus {
+  outline: none;
+  background: var(--surface);
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 4px var(--primary-100);
+}
+
+/* champ image / fichier : le « Actuellement … Effacer » de Django est du texte en ligne */
+.container form p:has(input[type="file"]) { display: block; font-size: .9rem; color: var(--muted); line-height: 2; }
+.container form p:has(input[type="file"]) > label:first-child { display: block; font-size: .85rem; }
+.container form p:has(input[type="file"]) label[for$="-clear_id"] { display: inline; margin-left: .3rem; font-weight: 500; color: var(--muted); }
+.container form p:has(input[type="file"]) input[type="checkbox"] { vertical-align: middle; margin-left: .6rem; }
+.container form p:has(input[type="file"]) input[type="file"] { margin-top: .4rem; }
+
+/* champ image / fichier */
+.container form input[type="file"] {
+  width: 100%;
+  padding: .6rem;
+  font: inherit;
+  font-size: .9rem;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 2px dashed var(--gold-300);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.container form input[type="file"]::file-selector-button {
+  margin-right: .9rem;
+  padding: .55rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+  border: none;
+  border-radius: 999px;
+  transition: var(--transition);
+}
+.container form input[type="file"]::file-selector-button:hover { background: var(--primary-900); }
+.container form input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary-600); }
+.container form p a { color: var(--primary-600); font-weight: 600; word-break: break-all; }
+
+.container .helptext, .container form small { font-size: .78rem; color: var(--muted); }
+.container .errorlist {
+  list-style: none;
+  padding: .55rem .8rem;
+  font-size: .85rem;
+  color: var(--danger);
+  background: #fdecef;
+  border-left: 4px solid var(--danger);
+  border-radius: 10px;
+}
+
+.container form button[type="submit"] {
+  margin-top: .6rem;
+  padding: 1rem 1.4rem;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #fff;
+  cursor: pointer;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+  box-shadow: 0 10px 22px rgba(47, 53, 151, .3);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.container form button[type="submit"]:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-900));
+  box-shadow: 0 14px 28px rgba(47, 53, 151, .4), 0 0 0 3px var(--gold-300);
+}
+
+/* ---------- Tablette / mobile : la barre passe en bas ---------- */
+@media (max-width: 768px) {
+  main > nav {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 68px;
+    flex-direction: row;
+    justify-content: center;
+    padding: 0 1rem;
+    border-right: none;
+    border-top: 3px solid var(--gold-500);
+    box-shadow: 0 -6px 24px rgba(21, 26, 74, .25);
+  }
+  main > nav .logo { display: none; }
+  main > nav ul { flex-direction: row; gap: 1rem; }
+  main > nav ul li a { width: 48px; height: 48px; }
+  main > nav ul li a::after { display: none; }
+  main > nav ul li a:hover { transform: translateY(-3px); }
+  main > nav .add { position: fixed; right: 1rem; bottom: 84px; margin: 0; width: 54px; height: 54px; z-index: 60; }
+  .right { margin-left: 0; padding-bottom: 5.5rem; }
+  .right > .content { padding-top: 2.5rem; }
+}
+@media (max-width: 480px) {
+  .card { grid-template-columns: 1fr; }
+  .admin-options .option { flex: 1 1 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

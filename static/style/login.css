@@ -1,17 +1,11 @@
 /* ==========================================================
-   CÉNACLE · login.css
-   Page « Connexion » – indigo profond + or chaud / ivoire.
-   Autonome : variables et reset inclus, aucun theme.css requis.
-   L'en-tête (.rx, .button) reste dans header.css.
+   login.css : page « Connexion | Utilisateurs »
+   À placer dans static/style/login.css.
+   Thème identique au reste du site : indigo + or sur ivoire.
+   Fichier autonome. Charger media.css en dernier.
    ========================================================== */
 
-/* ---------- 1. Variables ---------- */
 :root {
-  --primary-color: #2f3597;
-  --secondary-color: #6b6f8a;
-  --light-color: #faf7f2;
-  --dark-color: #151a4a;
-
   --primary-50: #eef0ff;
   --primary-100: #dfe3ff;
   --primary-500: #3d44b8;
@@ -21,356 +15,269 @@
   --gold-300: #ecd08a;
   --gold-500: #d4a64a;
   --gold-600: #b98a30;
-  --gold-700: #8a6420;
-
-  --success: #2f9e6e;
-  --danger: #d64550;
-
   --bg: #faf7f2;
   --surface: #ffffff;
   --surface-2: #f4f0e8;
   --border: #e8e2d6;
   --ink: #1f2340;
   --muted: #6b6f8a;
-
-  --radius: 20px;
-  --radius-lg: 28px;
-  --shadow-lg: 0 24px 56px rgba(31, 35, 64, .16);
-  --ease: cubic-bezier(.22, .8, .24, 1);
+  --danger: #b4233a;
+  --success: #1f7a4d;
+  --shadow-lg: 0 28px 64px rgba(15, 18, 58, .40);
+  --transition: .3s cubic-bezier(.4, 0, .2, 1);
+  --header-h: 76px;
 }
 
-/* ---------- 2. Base ---------- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
-  text-decoration: none;
-  list-style-type: none;
-}
-:focus-visible {
-  outline: 3px solid var(--gold-500);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
 body {
-  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--primary-900);
   color: var(--ink);
-  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
+body > main { flex: 1; width: 100%; display: flex; flex-direction: column; }
+:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; border-radius: 8px; }
 
-/* ---------- 3. Keyframes ---------- */
-@keyframes rise  { from { opacity: 0; translate: 0 26px; } }
-@keyframes float { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -18px; rotate: 4deg; } }
-
-/* ---------- 4. Écran partagé ---------- */
-.login {
-  --slant: 90px;                          /* inclinaison du bord du slider */
-  position: relative;
-  isolation: isolate;
-  flex: 1;
+/* ---------- En-tête : réseaux sociaux ---------- */
+ul.rx { display: flex; align-items: center; gap: .6rem; }
+ul.rx li a {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  grid-template-rows: minmax(100vh, auto);
-  grid-template-rows: minmax(100svh, auto);
+  place-items: center;
+  width: 38px; height: 38px;
+  padding: 0;
+  color: var(--primary-600);
+  background: var(--primary-50);
+  border-radius: 50%;
+  font-size: 1rem;
+  transition: var(--transition);
 }
+ul.rx li a::after { display: none; }              /* pas de soulignement doré ici */
+ul.rx li a:hover { color: #fff; background: var(--primary-600); transform: translateY(-2px); }
 
-/* ---------- 5. Slider (colonne gauche) ---------- */
-swiper-container {
+/* ---------- Scène : diaporama en fond ---------- */
+.login {
   position: relative;
-  display: block;
-  height: 100%;
-  -webkit-clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
-  --swiper-pagination-color: var(--gold-500);
-  --swiper-pagination-bullet-inactive-color: #fff;
-  --swiper-pagination-bullet-inactive-opacity: .6;
-}
-swiper-slide {
-  position: relative;
-  display: block;
-  height: 100%;
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--header-h) + 2rem) 1.25rem 3rem;
   overflow: hidden;
+  background: linear-gradient(135deg, var(--primary-900), var(--primary-600));   /* secours si les images tardent */
 }
-swiper-slide img {
+.login swiper-container {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  z-index: 0;
+  --swiper-pagination-color: var(--gold-500);
+  --swiper-pagination-bullet-inactive-color: #fff;
+  --swiper-pagination-bullet-inactive-opacity: .5;
 }
-swiper-slide::before {                   /* voile indigo + halo doré */
+.login swiper-slide { overflow: hidden; }
+.login swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.login::before {                    /* voile indigo pour la lisibilité */
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background:
-    radial-gradient(circle at 15% 92%, rgba(212, 166, 74, .38), transparent 50%),
-    linear-gradient(180deg, rgba(21, 26, 74, .35), rgba(21, 26, 74, .88));
-}
-swiper-container::after {                /* croix flottante en filigrane */
-  content: "✝";
-  position: absolute;
-  z-index: 2;
-  left: 8%; bottom: 10%;
-  font-size: clamp(6rem, 12vw, 11rem);
-  line-height: 1;
-  color: var(--gold-300);
-  opacity: .18;
   pointer-events: none;
-  animation: float 9s ease-in-out infinite;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(212, 166, 74, .25), transparent 40%),
+    linear-gradient(160deg, rgba(21, 26, 74, .90), rgba(47, 53, 151, .72));
 }
 
-/* ---------- 6. Panneau formulaire (colonne droite) ---------- */
+/* ---------- Carte de connexion ---------- */
 .container-login {
   position: relative;
   z-index: 2;
+  width: min(100%, 440px);
+  padding: 2.8rem 2.4rem 2.2rem;
+  background: rgba(255, 255, 255, .97);
+  border-radius: 28px;
+  border-top: 5px solid var(--gold-500);
+  box-shadow: var(--shadow-lg);
+  animation: rise .6s var(--transition) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+.container-login h1 {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 7rem clamp(1.5rem, 5vw, 4.5rem) 3rem;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(212, 166, 74, .16), transparent 45%),
-    radial-gradient(circle at 0% 100%, rgba(61, 68, 184, .10), transparent 45%),
-    var(--bg);
+  align-items: center;
+  gap: .9rem;
+  margin-bottom: 1.7rem;
+  font-size: 1.9rem;
+  color: var(--primary-700);
+  letter-spacing: -.01em;
+  text-align: center;
 }
-.container-login > * {
-  width: 100%;
-  max-width: 420px;
-  margin-inline: auto;
+.container-login h1::before {       /* pastille « personne » */
+  content: "👤";
+  display: grid;
+  place-items: center;
+  width: 64px; height: 64px;
+  font-size: 1.6rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-900));
+  box-shadow: 0 10px 24px rgba(47, 53, 151, .35), inset 0 0 0 2px rgba(236, 208, 138, .5);
 }
-.container-login::before {               /* liseré doré le long du bord incliné */
+.container-login h1::after {
   content: "";
-  position: absolute;
-  top: 0; bottom: 0;
-  left: calc(var(--slant) * -1);
-  width: var(--slant);
-  background: linear-gradient(180deg, var(--gold-300), var(--gold-500) 55%, var(--primary-600));
-  -webkit-clip-path: polygon(calc(100% - 8px) 0, 100% 0, 8px 100%, 0 100%);
-  clip-path: polygon(calc(100% - 8px) 0, 100% 0, 8px 100%, 0 100%);
-  pointer-events: none;
+  width: 48px; height: 3px;
+  border-radius: 3px;
+  background: var(--gold-500);
 }
 
-/* Titre */
-.container-login h1 {
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--primary-900);
-  animation: rise .8s var(--ease) .1s backwards;
-}
-.container-login h1::before {            /* sur-titre */
-  content: "✦  Espace membre";
-  display: block;
-  margin-bottom: .5rem;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--gold-700);
-}
-.container-login h1::after {             /* filet doré */
-  content: "";
-  display: block;
-  width: 64px; height: 4px;
-  margin-top: .9rem;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
-}
-
-/* ---------- 7. Messages (alertes) ---------- */
+/* ---------- Messages Django ---------- */
 .alert {
-  position: relative;
-  margin-bottom: 1.4rem;
-  padding: .95rem 3rem .95rem 1.2rem;
-  border-left: 5px solid var(--primary-500);
-  border-radius: 14px;
-  background: var(--primary-50);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin-bottom: 1rem;
+  padding: .8rem 1rem;
   font-size: .9rem;
   font-weight: 500;
+  border-radius: 12px;
+  background: var(--primary-50);
   color: var(--primary-700);
-  animation: rise .6s var(--ease) backwards;
+  border-left: 4px solid var(--primary-500);
 }
-.alert-success { border-color: var(--success); background: #e7f6ef; color: #1d6b4c; }
-.alert-error,
-.alert-danger  { border-color: var(--danger);  background: #fdecee; color: #9b2a33; }
-.alert-warning { border-color: var(--gold-500); background: #fbf3df; color: var(--gold-700); }
-.alert-info    { border-color: var(--primary-500); background: var(--primary-50); color: var(--primary-700); }
-
+.alert-error, .alert-danger { background: #fdecef; color: var(--danger); border-left-color: var(--danger); }
+.alert-success { background: #e8f6ee; color: var(--success); border-left-color: var(--success); }
+.alert-warning { background: #fff6e0; color: #8a5a00; border-left-color: var(--gold-500); }
 .btn-close {
-  position: absolute;
-  top: 50%; right: .8rem;
-  translate: 0 -50%;
-  width: 30px; height: 30px;
-  display: grid; place-items: center;
-  border: 0;
+  flex-shrink: 0;
+  width: 26px; height: 26px;
+  position: relative;
+  border: none;
   border-radius: 50%;
-  background: transparent;
-  color: inherit;
+  background: rgba(0, 0, 0, .07);
   cursor: pointer;
-  transition: background-color .3s, rotate .4s var(--ease);
+  transition: background var(--transition);
 }
-.btn-close::before { content: "✕"; font-size: .85rem; line-height: 1; }
+.btn-close::before {
+  content: "✕";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: .7rem;
+  color: currentColor;
+}
+.btn-close:hover { background: rgba(0, 0, 0, .15); }
 
-/* ---------- 8. Formulaire ---------- */
-.container-login form {
-  margin-top: 1.8rem;
-  animation: rise .8s var(--ease) .25s backwards;
-}
-.container-login form > br { display: none; }   /* l'espacement vient des marges */
+/* ---------- Formulaire ---------- */
+.container-login form { display: flex; flex-direction: column; gap: .45rem; }
+.container-login form br { display: none; }       /* les <br> du HTML ne servent plus */
 
 .container-login label {
-  display: block;
-  margin: 1.2rem 0 .45rem;
+  margin-top: .6rem;
   font-size: .85rem;
   font-weight: 600;
-  letter-spacing: .03em;
+  letter-spacing: .02em;
   color: var(--primary-700);
 }
 .container-login label:first-of-type { margin-top: 0; }
 
-.container-login input {
+.container-login input[type="text"],
+.container-login input[type="password"] {
   width: 100%;
-  padding: .9rem 1.1rem;
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  background: var(--surface);
-  font-size: 1rem;
+  padding: .9rem 1.05rem;
+  font: inherit;
   color: var(--ink);
-  transition: border-color .3s, box-shadow .3s, background-color .3s;
+  background: var(--surface-2);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
 }
+.container-login input:hover { border-color: var(--gold-300); }
 .container-login input:focus {
-  outline: none;                          /* remplacé par l'anneau doré ci-dessous */
-  border-color: var(--gold-500);
-  box-shadow: 0 0 0 4px rgba(212, 166, 74, .25);
-}
-.container-login input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
-  -webkit-text-fill-color: var(--ink);
+  outline: none;
+  background: var(--surface);
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 4px var(--primary-100);
 }
 
-/* Bouton */
 .btnconnect {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin-top: 1.8rem;
-  padding: .95rem 1.5rem;
-  border: 0;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
-  box-shadow: 0 10px 24px rgba(212, 166, 74, .45);
-  font-size: 1rem;
+  margin-top: 1.1rem;
+  padding: 1rem 1.4rem;
+  font: inherit;
   font-weight: 700;
-  letter-spacing: .04em;
-  color: var(--primary-900);
+  letter-spacing: .02em;
+  color: #fff;
   cursor: pointer;
-  transition: translate .4s var(--ease), box-shadow .4s;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+  box-shadow: 0 10px 22px rgba(47, 53, 151, .3);
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
 }
-.btnconnect::after {                      /* reflet qui traverse au survol */
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .6) 50%, transparent 70%);
-  translate: -120% 0;
-  transition: translate .8s var(--ease);
+.btnconnect:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--primary-600), var(--primary-900));
+  box-shadow: 0 14px 28px rgba(47, 53, 151, .4), 0 0 0 3px var(--gold-300);
 }
-.btnconnect:active { translate: 0 0; }
+.btnconnect:active { transform: translateY(0); }
 
-/* Texte d'aide & liens */
+/* ---------- Texte et liens du bas ---------- */
 .container-login form > p {
-  margin-top: 1.6rem;
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--border);
   font-size: .85rem;
-  line-height: 1.8;
-  text-align: center;
+  line-height: 1.6;
   color: var(--muted);
+  text-align: center;
 }
-.container-login form > p strong { font-weight: 600; color: var(--primary-900); }
-.politique {
+.container-login form > p > span:first-of-type { display: block; }
+.container-login form > p strong { color: var(--primary-700); }
+
+.container-login form > p a {
+  color: var(--primary-600);
   font-weight: 600;
-  color: var(--gold-700);
-  border-bottom: 1px dashed currentColor;
-  transition: color .3s;
+  text-decoration: none;
+  transition: color var(--transition);
 }
-.pas_de_compte {
+.container-login form > p a:hover { color: var(--primary-900); }
+.politique {
+  display: inline-block;
+  margin-top: .2rem;
+  border-bottom: 2px solid var(--gold-300);
+}
+
+.container-login form > p > span:last-of-type {  /* « pas de compte ? » + « Chef de commission » */
   display: flex;
-  width: fit-content;
-  margin: 1.2rem auto 0;
-  padding: .55rem 1.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  margin-top: 1rem;
+}
+.container-login form > p > span:last-of-type a {
+  padding: .45rem 1rem;
   border: 2px solid var(--primary-100);
   border-radius: 999px;
-  font-weight: 600;
-  color: var(--primary-600);
-  transition: background-color .3s, color .3s, border-color .3s, translate .4s var(--ease);
+}
+.container-login form > p > span:last-of-type a:hover {
+  background: var(--primary-600);
+  border-color: var(--primary-600);
+  color: #fff;
+}
+.container-login form > p > span:last-of-type a.pas_de_compte {
+  background: var(--primary-50);
 }
 
-/* ---------- 9. Survols (souris uniquement) ---------- */
-@media (hover: hover) {
-  .btnconnect:hover {
-    translate: 0 -3px;
-    box-shadow: 0 16px 32px rgba(212, 166, 74, .55);
-  }
-  .btnconnect:hover::after { translate: 120% 0; }
-  .politique:hover { color: var(--primary-600); }
-  .pas_de_compte:hover {
-    translate: 0 -2px;
-    background: var(--primary-600);
-    border-color: var(--primary-600);
-    color: #fff;
-  }
-  .btn-close:hover { background: rgba(0, 0, 0, .08); rotate: 90deg; }
-}
-
-/* ---------- 10. Responsive : carte flottante sur le slider ---------- */
-@media (max-width: 900px) {
-  .login {
-    --c: 24px;                            /* coins coupés de la carte */
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-    place-items: center;
-    min-height: 100svh;
-    padding: 6.5rem 1rem 2rem;
-  }
-  swiper-container {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    -webkit-clip-path: none;
-    clip-path: none;
-  }
-  swiper-container::after { left: auto; right: 6%; }
-  .container-login {
-    width: 100%;
-    max-width: 480px;
-    padding: 2.4rem 1.6rem;
-    background: rgba(250, 247, 242, .93);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    -webkit-clip-path: polygon(
-      var(--c) 0, 100% 0, 100% calc(100% - var(--c)),
-      calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)
-    );
-    clip-path: polygon(
-      var(--c) 0, 100% 0, 100% calc(100% - var(--c)),
-      calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)
-    );
-  }
-  .container-login::before { display: none; }
-}
 @media (max-width: 480px) {
-  .login { padding-top: 6rem; }
-  .container-login { padding: 2rem 1.2rem; }
+  .container-login { padding: 2.2rem 1.4rem 1.8rem; border-radius: 22px; }
+  .container-login h1 { font-size: 1.6rem; }
 }
-
-/* ---------- 11. Mouvement réduit ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition-duration: .01ms !important;
-  }
-}
+@media (prefers-reduced-motion: reduce) { .container-login { animation: none; } * { transition: none !important; } }

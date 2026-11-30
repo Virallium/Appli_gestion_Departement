@@ -1,23 +1,11 @@
 /* ==========================================================
-   CÉNACLE · formation.css
-   Page « Activités / Formation » – indigo profond + or chaud / ivoire.
-   Autonome : variables et reset inclus, aucun theme.css requis.
-   L'en-tête et le pied de page restent dans header.css / footer.css.
+   formation.css : page « Activités » (liste complète)
+   À placer dans static/style/formation.css.
+   Thème identique au reste du site : indigo + or sur ivoire.
+   Fichier autonome. Charger media.css en dernier.
    ========================================================== */
 
-/* ---------- 1. Variables ---------- */
 :root {
-  /* anciens noms conservés */
-  --primary-color: #2f3597;
-  --secondary-color: #6b6f8a;
-  --light-color: #faf7f2;
-  --dark-color: #151a4a;
-  --borderadius-btn: 14px;
-  --shadow: 0 10px 28px rgba(31, 35, 64, .09);
-  --skeleton-base: #f1ece1;
-  --skeleton-highlight: rgba(255, 255, 255, .7);
-
-  /* thème */
   --primary-50: #eef0ff;
   --primary-100: #dfe3ff;
   --primary-500: #3d44b8;
@@ -27,272 +15,229 @@
   --gold-300: #ecd08a;
   --gold-500: #d4a64a;
   --gold-600: #b98a30;
-  --gold-700: #8a6420;
-
   --bg: #faf7f2;
   --surface: #ffffff;
   --surface-2: #f4f0e8;
   --border: #e8e2d6;
   --ink: #1f2340;
   --muted: #6b6f8a;
-
   --radius: 20px;
-  --ease: cubic-bezier(.22, .8, .24, 1);
-  --maxw: 1280px;
-}
-
-/* ---------- 2. Base ---------- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
-  text-decoration: none;
-  list-style-type: none;
-}
-:focus-visible {                         /* remplace « outline: none » (navigation clavier) */
-  outline: 3px solid var(--gold-500);
-  outline-offset: 3px;
-  border-radius: 6px;
+  --shadow-sm: 0 1px 2px rgba(31, 35, 64, .06);
+  --shadow-md: 0 10px 28px rgba(31, 35, 64, .09);
+  --shadow-lg: 0 24px 52px rgba(31, 35, 64, .16);
+  --transition: .3s cubic-bezier(.4, 0, .2, 1);
+  --header-h: 76px;
 }
 
 body {
-  background:
-    radial-gradient(circle at 0% 0%, rgba(212, 166, 74, .14), transparent 38%),
-    radial-gradient(circle at 100% 40%, rgba(61, 68, 184, .09), transparent 42%),
-    radial-gradient(circle at 0% 90%, rgba(212, 166, 74, .10), transparent 40%),
-    var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
   color: var(--ink);
-  line-height: 1.65;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
+body > main { flex: 1; width: 100%; }
+:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; border-radius: 8px; }
 
-/* Barre de défilement */
-html { scrollbar-width: thin; scrollbar-color: var(--primary-600) var(--surface-2); }
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--surface-2); }
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--primary-500), var(--primary-900));
-  border: 2px solid var(--surface-2);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--gold-300), var(--gold-500)); }
+/* ---------- Bandeau de titre ---------- */
+.Activites { width: 100%; }
 
-/* ---------- 3. Keyframes ---------- */
-@keyframes rise    { from { opacity: 0; translate: 0 30px; } }
-@keyframes reveal  { from { opacity: 0; translate: 0 60px; scale: .95; } }
-@keyframes shimmer { to   { transform: translateX(100%); } }
-
-/* ---------- 4. Effet de chargement (skeleton) ----------
-   Non utilisé dans ce template ; gardé au cas où style.js l'ajoute. */
-.skeleton {
+.Activites .title {
   position: relative;
   overflow: hidden;
-  background: var(--skeleton-base);
-  border-radius: var(--borderadius-btn);
+  padding: calc(var(--header-h) + 3rem) clamp(1rem, 5vw, 3rem) 6rem;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(212, 166, 74, .28), transparent 40%),
+    linear-gradient(135deg, var(--primary-600), var(--primary-900));
 }
-.skeleton::after {
+.Activites .title::before {         /* cercle décoratif */
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 3;
-  transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent 0, var(--skeleton-highlight) 50%, transparent 100%);
-  animation: shimmer 1.5s ease-in-out 3;
-  pointer-events: none;
+  width: 420px; height: 420px;
+  left: -140px; bottom: -220px;
+  border: 1px solid rgba(236, 208, 138, .3);
+  border-radius: 50%;
 }
-
-/* ---------- 5. Conteneur & titre ---------- */
-.Activites {
-  --cut: 28px;                                   /* coin plié des cartes */
-  width: 100%;
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 6.5rem clamp(1rem, 3vw, 2rem) 4rem;   /* place pour l'en-tête fixe */
-}
-
-.title {
+.Activites .title .left { position: relative; max-width: 720px; margin: 0 auto; }
+.Activites .title h2 {
+  display: inline-block;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -.02em;
+  padding-bottom: .9rem;
   position: relative;
-  margin-bottom: 2.5rem;
-  padding: .3rem 0 .3rem 1.6rem;
-  animation: rise .9s var(--ease) backwards;
 }
-.title::before {                         /* barre dorée verticale */
+.Activites .title h2::after {       /* filet or */
   content: "";
   position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 6px;
-  border-radius: 6px;
-  background: linear-gradient(180deg, var(--gold-300), var(--gold-500) 55%, var(--primary-600));
+  left: 50%; bottom: 0;
+  width: 64px; height: 4px;
+  border-radius: 4px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
 }
-.title h2 {
-  font-size: clamp(1.7rem, 4vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: .02em;
-  text-transform: uppercase;
-  color: var(--primary-900);
+.Activites .title p {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, .85);
 }
-.title p { max-width: 560px; margin-top: .5rem; color: var(--muted); }
 
-/* ---------- 6. Grille ---------- */
-.boxs {
+/* ---------- Grille de cartes ---------- */
+.boxs-contents {
+  max-width: 1200px;
+  margin: -3rem auto 0;             /* remonte sur le bandeau */
+  padding: 0 clamp(1rem, 4vw, 2rem) 4.5rem;
+  position: relative;
+}
+/* sélecteurs renforcés : media.css impose .box { width: … } pour le défilement horizontal de l'accueil */
+.boxs-contents .boxs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 2rem;
-  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 1.6rem;
 }
 
-/* ---------- 7. Carte ---------- */
-.box {
+.boxs-contents .boxs .box {
   position: relative;
-  isolation: isolate;
+  width: auto;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 1rem;
   background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--border);       /* « bordure » compatible clip-path */
-  -webkit-clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
-  transition: translate .6s var(--ease), scale .6s var(--ease), box-shadow .5s;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
-.box::after {                            /* coin plié doré */
-  content: "";
-  position: absolute;
-  z-index: 2;
-  top: 0; right: 0;
-  width: var(--cut); height: var(--cut);
-  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
-  -webkit-clip-path: polygon(0 0, 0 100%, 100% 100%);
-  clip-path: polygon(0 0, 0 100%, 100% 100%);
-  pointer-events: none;
-  transition: filter .5s;
+.boxs-contents .boxs .box:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--gold-300);
 }
-
-/* Image (ou visuel de remplacement <span></span>) */
-.box > img,
-.box > span {
+.box img { width: 100%; height: 190px; object-fit: cover; display: block; transition: transform .6s ease; }
+.box:hover img { transform: scale(1.05); }
+.box > span {                       /* pas d'image : bloc décoratif */
   display: block;
-  width: 100%;
-  height: 180px;
-  border-radius: 14px;
+  height: 190px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, .5), transparent 45%),
+    linear-gradient(135deg, var(--primary-100), var(--gold-300));
 }
-.box > img { object-fit: cover; transition: filter .6s; }
-.box > span { background: linear-gradient(135deg, var(--primary-100), var(--gold-300)); }
+.box img, .box > span { flex-shrink: 0; }
 
-/* Titre */
-.box .titre {
-  padding: 1.3rem .6rem 0;
-  font-size: 1.1rem;
+.box h3 {
+  padding: 0 1.3rem;
+  font-size: .92rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;            /* description : 3 lignes max */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.box h3.titre {
+  padding-top: 1.2rem;
+  margin-bottom: .45rem;
+  font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.35;
   color: var(--primary-900);
-  transition: color .4s;
-}
-/* Description (h3 actuellement ; fonctionne aussi avec un <p>) */
-.box > :is(p, h3:not(.titre)) {
-  flex-grow: 1;                          /* pousse .down vers le bas */
-  padding: .6rem .6rem 1.2rem;
-  font-size: .9rem;
-  font-weight: 400;
-  line-height: 1.7;
-  color: var(--muted);
+  -webkit-line-clamp: 2;
 }
 
-/* Infos du bas (date & participants) */
-.down {
-  margin-top: auto;
+/* date + participants */
+.box .down {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: center;
-  gap: .8rem;
-  padding: .9rem 1.1rem;
-  border-radius: 12px;
-  background: var(--surface-2);
-  transition: background .5s;
+  justify-content: space-between;
+  gap: .6rem;
+  margin: auto 1.3rem 0;            /* auto : cartes de même hauteur, pied aligné */
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border);
 }
-.down a {
-  padding: .3rem 1.1rem;
-  background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
-  font-size: .78rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--primary-900);
-  -webkit-clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
-  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);   /* badge incliné */
-  transition: padding .5s var(--ease), background .5s, color .5s;
+.box h3:not(.titre) { margin-bottom: 1.1rem; }   /* le bloc date/détail reste collé en bas de chaque carte */
+.box .down a {
+  padding: .3rem .85rem;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--primary-700);
+  background: var(--primary-50);
+  border-radius: 999px;
+  pointer-events: none;             /* c'est une date, pas un lien */
 }
-.down p {
+.box .down p {
   display: flex;
   align-items: center;
   gap: .4rem;
-  font-size: .85rem;
+  font-size: .88rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--gold-600);
 }
-.down p i { color: var(--gold-700); transition: color .4s; }
+.box .down p span {
+  display: grid;
+  place-items: center;
+  width: 28px; height: 28px;
+  font-size: .75rem;
+  color: var(--gold-600);
+  background: #fbf2dc;
+  border-radius: 50%;
+}
 
-/* ---------- 8. État vide ---------- */
-.empty {
+/* bouton détail */
+.box .detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  margin: 1rem 1.3rem 1.3rem;
+  padding: .7rem 1rem;
+  color: var(--primary-600);
+  border: 2px solid var(--primary-100);
+  border-radius: 999px;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.box .detail a { font-weight: 600; font-size: .9rem; color: inherit; }
+.box .detail a::after { content: ""; position: absolute; inset: 0; }   /* toute la carte devient cliquable */
+.box .detail i { font-size: .95rem; }
+.box:hover .detail { background: var(--primary-600); border-color: var(--primary-600); color: #fff; }
+
+/* ---------- État vide ---------- */
+.boxs-contents .boxs > .empty {
   grid-column: 1 / -1;
-  padding: 3rem 1.5rem;
-  border-radius: var(--radius);
-  border: 2px dashed var(--gold-500);
-  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  padding: 3.5rem 1.5rem;
   text-align: center;
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--muted);
+  background: var(--surface);
+  border: 2px dashed var(--gold-300);
+  border-radius: 28px;
+  box-shadow: var(--shadow-sm);
 }
-.empty p { font-size: inherit; font-weight: inherit; }
+.empty::before {
+  content: "📅";
+  display: grid;
+  place-items: center;
+  width: 84px; height: 84px;
+  font-size: 2.3rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-50), #fbf2dc);
+  animation: float 3s ease-in-out infinite;
+}
+.empty p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-700);
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
-/* ---------- 9. Survols (souris uniquement) ---------- */
-@media (hover: hover) {
-  .box:hover {
-    translate: 0 -10px;
-    scale: 1.015;
-    box-shadow: inset 0 0 0 1px var(--gold-300);
-  }
-  .box:hover::after { filter: brightness(1.12) saturate(1.2); }
-  .box:hover > img { filter: saturate(1.15) brightness(1.05); }
-  .box:hover .titre { color: var(--primary-600); }
-  .box:hover .down { background: linear-gradient(100deg, var(--primary-50), rgba(236, 208, 138, .45)); }
-  .box:hover .down p i { color: var(--primary-600); }
-  .down a:hover {
-    padding-inline: 1.5rem;
-    background: linear-gradient(135deg, var(--primary-600), var(--primary-900));
-    color: var(--gold-300);
-  }
+@media (max-width: 600px) {
+  .boxs-contents .boxs { grid-template-columns: 1fr; }
+  .Activites .title { padding-bottom: 5rem; }
 }
-
-/* ---------- 10. Apparition au défilement (si supportée) ---------- */
-/* fill-mode « none » : si la timeline ne démarre pas, rien n'est jamais invisible */
-@supports (animation-timeline: view()) {
-  .box {
-    animation-name: reveal;
-    animation-duration: 1ms;             /* pilotée par le défilement */
-    animation-timing-function: linear;
-    animation-fill-mode: none;
-    animation-timeline: view();
-    animation-range: entry 0% entry 45%;
-  }
-}
-
-/* ---------- 11. Responsive ---------- */
-@media (max-width: 768px) {
-  .Activites { --cut: 24px; }
-  .boxs { gap: 1.5rem; }
-}
-@media (max-width: 480px) {
-  .Activites { --cut: 20px; }
-  .box > img, .box > span { height: 200px; }
-}
-
-/* ---------- 12. Mouvement réduit ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition-duration: .01ms !important;
-  }
-}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

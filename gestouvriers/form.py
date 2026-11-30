@@ -26,10 +26,6 @@ class Custome_Versets(forms.ModelForm):
         model=versets
         fields='__all__'
         
-        
-class loginAdmin(forms.Form):
-    username = forms.CharField(max_length=150, label='Nom d’utilisateur')
-    password = forms.CharField(widget=forms.PasswordInput, label='Mot de passe')
 
 class ChangePassword(forms.ModelForm):
     class Meta:

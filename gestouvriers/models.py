@@ -24,7 +24,6 @@ class Membres(models.Model):
      
     
 class Activites(models.Model):
-    IdAct=models.AutoField(primary_key=True)
     titre=models.CharField(max_length=100, verbose_name="Titre", default="Formation")
     nombre_participants=models.IntegerField(verbose_name="Nombre des participants", default=30)
     date=models.DateField(verbose_name="Date", default=timezone.now)

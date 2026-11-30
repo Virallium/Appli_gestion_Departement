@@ -75,11 +75,13 @@
                 <div class="content">
                     <h1>Bienvenue dans votre espace administrateur</h1>
                     <p>Gérez les membres, les activités et les versets bibliques de la communauté du cénacle.</p>
-                    <div class="admin-options">
-                        <a href="{% url 'admin_membres' %}" class="option">Gérer les Membres</a>
-                        <a href="{% url 'admin_activites' %}" class="option">Gérer les Activités</a>
-                        <a href="{% url 'admin_versets' %}" class="option">Gérer les Versets Bibliques</a>
-                    </div>
+                    {% block gest-active %}
+                        <div class="admin-options">
+                            <a href="{% url 'admin_membres' %}" class="option" >Gérer les Membres</a>
+                            <a href="{% url 'admin_activites' %}" class="option">Gérer les Activités</a>
+                            <a href="{% url 'admin_versets' %}" class="option">Gérer les Versets Bibliques</a>
+                        </div>
+                    {% endblock gest-active %}
                 </div>
             {% endblock headercontent %}
             {% block sections %}
@@ -125,7 +127,9 @@
                                         <p>{{Activite.description}}</p>
                                         <p>{{Activite.description}}</p>
                                         <p>{{Activite.nombre_participants}}</p>
-                                        <img src="{{Activite.photo.url}}" alt="{{Activite.titre}}">
+                                        {% if Activite.img %}
+                                            <img src="{{Activite.img.url}}" alt="{{Activite.titre}}">
+                                        {% endif %}
                                         <div class="icon_btns">
                                             <i class="fa-solid fa-trash"></i>
                                             <i class="fa-solid fa-pencil"></i>

@@ -1,10 +1,13 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from .models import Activites, Membres, versets, Messages
-from .form import CustomMembers, CustomActivities, CustomVersets, loginAdmin,ChangePassword
+from .form import CustomMembers, CustomActivities, CustomVersets,ChangePassword
 import folium
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
+from django.contrib.auth.models import User
+
 
 @login_required
 def activite(request):
@@ -29,74 +32,34 @@ def admin(request):
     activites=Activites.objects.all()
     membres=Membres.objects.all()
     verset_bibl=versets.objects.all()
+    if not request.user.is_superuser:
+        raise PermissionDenied
+    
+
     return render(request,'admin/pages/admin.html',{
         'Activites':activites,
         'Membres':membres,
         'Versets':verset_bibl
     })
-#loginAdmin
-def connexionadmin(request):
-    if request.method == "POST":
-        form = loginAdmin(request.POST)
-        if form.is_valid():
-            username = form.cleaned_data['username']
-            password = form.cleaned_data['password']
-            user = authenticate(request, username=username, password=password)
-            if user is not None:
-                login(request, user)
-                messages.success(request, 'Connexion réussie !')
-                return redirect('Admin')
-            else:
-                messages.error(request, "Nom d'utilisateur ou mot de passe incorrect.")
-    else:
-        form = loginAdmin()
-    return render(request,'admin/auth/connection.html',{
-        'form': form
-    })
-@login_required
-def changempass(request):
-    # 1. On récupère l'instance de l'utilisateur (User) lié à l'Admin connecté
-    # On suppose que l'utilisateur est connecté
-    user_instance = request.user 
-
-    if request.method == "POST":
-        # 2. On lie le formulaire à l'instance de l'utilisateur
-        form = ChangePassword(request.POST, instance=user_instance)
-        
-        if form.is_valid():
-            # 3. Sécurité : On ne sauvegarde pas direct pour hacher le mot de passe
-            user = form.save(commit=False)
-            password = form.cleaned_data.get('password')
-            user.set_password(password) # Hachage du mot de passe
-            user.save()
-            
-            messages.success(request, 'Le mot de passe a été modifié avec succès !')
-            return redirect('loginAdmin')
-    else:
-        # Affichage initial du formulaire vide ou lié à l'instance
-        form = ChangePassword(instance=user_instance)
-    return render(request, 'admin/auth/changempass.html', {'form': form})
-
-@login_required
-def admin_membres(request):
-    if request.method=="POST":
-        form=CustomMembers(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            messages.success(request,'Membre ajouté avec succès !')
-            return redirect('admin_membres')
-    else:
-        form=CustomMembers()
+    
 
 @login_required
 def admin_aff_membres(request):
+    if request.method == "POST":
+        form = CustomMembers(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            messages.success(request,'Membre ajouté avec succès !')
+    else:
+        form=CustomMembers()
     activites=Activites.objects.all()
     membres=Membres.objects.all()
     verset_bibl=versets.objects.all()
     return render(request,'admin/pages/admin_membre.html',{
         'Activites':activites,
         'Membres':membres,
-        'Versets':verset_bibl
+        'Versets':verset_bibl,
+        'form':form
     })
 
     
@@ -106,6 +69,7 @@ def admin_activites(request):
         form=CustomActivities(request.POST,request.FILES)
         if form.is_valid():
             form.save()
+            messages.success(request, 'Activité enregistrée')
     else: 
         form=CustomActivities()
     activites=Activites.objects.all()
@@ -123,10 +87,10 @@ def admin_versets(request):
         form=CustomVersets(request.POST)
         if form.is_valid():
             form.save()
-        messages.success(request,'Verset ajouté avec succès !')
-        return redirect('admin_versets')
+            messages.success(request,'Verset ajouté avec succès !')
     else:
         form=CustomVersets()
+        
     activites=Activites.objects.all()
     membres=Membres.objects.all()
     verset_bibl=versets.objects.all()
@@ -135,7 +99,8 @@ def admin_versets(request):
         'Membres':membres,
         'Versets':verset_bibl,
         'form':form
-    })    
+    })   
+     
 @login_required
 def accueil_view(request):
     activites=Activites.objects.all()
@@ -152,3 +117,19 @@ def Politiques(request):
 
 def aide(request):
     return render(request,'pages/aide.html')
+
+
+def details_activites(request,id):
+   
+    activites= get_object_or_404(Activites,id=id)
+    return render(request, 'pages/details_activites.html', {'activite':activites})
+
+def chg_pw(request, pk):
+    pw= get_object_or_404(User, pk=pk)
+    form=ChangePassword()
+    if request.method=='POST':
+        form=ChangePassword(request.POST)
+        if form.is_valid():
+            form.save()
+
+    

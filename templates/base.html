@@ -75,11 +75,17 @@
                             <li><a href="{% url "voirplus" %}">Activités</a></li>
                             <li><a href="{% url "profil" %}">Profil</a></li>
                         </ul>
-                        <form method="POST" action="{% url "logout" %}">
-                            {% csrf_token %}
-                            <button type="submit" class="button">Déconnexion</button>
-                        </form>
+                        {% if user.is_authenticated %}
+                            <form method="POST" action="{% url "logout" %}">
+                                {% csrf_token %}
+                                <button type="submit" class="button">Déconnexion</button>
+                            </form>
+                        {% endif %}
+                        {% if user.is_superuser %}
+                            <a href="{% url "Admin" %}" class="button">Dashboard</a>
+                        {% endif %}
                     <i class="fa-solid fa-bars" id="menu"></i>
+                  
                     {% endblock navcontent %}
                 </nav>
             </header>

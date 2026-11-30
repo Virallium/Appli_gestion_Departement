@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ activite.titre }} - Activité{% endblock title %}
+{% block csslink %}
+<link rel="stylesheet" href="{% static 'style/detail.css' %}">
+{% endblock csslink %}
+{% block animate %}
+    <script src="{% static 'js/style.js' %}" defer></script>
+{% endblock animate %}
+
+{% block sections %}
+<section class="detail-page">
+    <!-- Bandeau : image de l'activité (ou dégradé) + titre -->
+    <div class="detail-hero{% if not activite.img %} no-img{% endif %}"
+         {% if activite.img %}style="--hero-img: url('{{ activite.img.url }}')"{% endif %}>
+        <div class="detail-hero-content">
+            <a href="{% url 'voirplus' %}" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i> Toutes les activités
+            </a>
+            <span class="badge"><i class="fa-solid fa-book-bible"></i> Activité</span>
+            <h1>{{ activite.titre }}</h1>
+            <p class="hero-date"><i class="fa-solid fa-calendar-days"></i> {{ activite.date }}</p>
+        </div>
+    </div>
+
+    <div class="detail-wrapper">
+
+        <!-- Colonne principale -->
+        <article class="detail-main">
+            {% if activite.img %}
+                <img class="detail-cover" src="{{ activite.img.url }}" alt="{{ activite.titre }}">
+            {% endif %}
+            <h2><i class="fa-solid fa-align-left"></i> À propos de cette activité</h2>
+            <div class="detail-text">
+                {{ activite.description_de_la_formation|linebreaks }}
+            </div>
+        </article>
+
+        <!-- Colonne latérale : informations pratiques -->
+        <aside class="detail-side">
+            <h3>Informations</h3>
+            <ul class="info-items">
+                <li>
+                    <span class="ico"><i class="fa-solid fa-calendar-days"></i></span>
+                    <div>
+                        <small>Date</small>
+                        <strong>{{ activite.date }}</strong>
+                    </div>
+                </li>
+                <li>
+                    <span class="ico"><i class="fa-solid fa-user-group"></i></span>
+                    <div>
+                        <small>Participants</small>
+                        <strong>{{ activite.nombre_participants }}</strong>
+                    </div>
+                </li>
+                <li>
+                    <span class="ico"><i class="fa-solid fa-location-dot"></i></span>
+                    <div>
+                        <small>Lieu</small>
+                        <strong>Temple de l'église</strong>
+                    </div>
+                </li>
+            </ul>
+            <a href="{% url 'voirplus' %}" class="btn-back">
+                <i class="fa-solid fa-arrow-left"></i> Retour aux activités
+            </a>
+        </aside>
+
+    </div>
+</section>
+{% endblock sections %}

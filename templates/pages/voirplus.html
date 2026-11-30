@@ -44,6 +44,10 @@
                                 <a href="">{{activite.date}}</a>
                                 <p><span><i class="fa-solid fa-user"></i></span> {{activite.nombre_participants}}</p>
                             </div>
+                            <div class="detail">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <a href="{% url 'details' activite.id %}">Détail</a>
+                            </div>
                         </div>
                         {% empty %}
                         <h2 class="empty">
