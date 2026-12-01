@@ -17,11 +17,7 @@
     </nav>
 {% endblock aside %}
 {% block gest-active %}
-    <div class="admin-options">
-        <a href="{% url 'admin_membres' %}" class="option" >Gérer les Membres</a>
-        <a href="{% url 'admin_activites' %}" class="option active">Gérer les Activités</a>
-        <a href="{% url 'admin_versets' %}" class="option">Gérer les Versets Bibliques</a>
-    </div>
+    
 {% endblock gest-active %}
 {% block sections %}
     {% if messages %}

@@ -12,12 +12,19 @@
         <li><a href="{% url "Accueil" %}" class="">Accueil</a></li>
         <li><a href="{% url "Communaute" %}" class='activelink'>Communauté</a></li>
         <li><a href="{% url "voirplus" %}">Activités</a></li>
+        {% if not profil %}
+            <p></p>
+        {% else %}
         <li><a href="{% url "profil" %}">Profil</a></li>
+        {% endif %}
     </ul>
     <form method="POST" action="{% url "logout" %}">
         {% csrf_token %}
         <button type="submit" class="button">Déconnexion</button>
     </form>
+    {% if user.is_superuser %}
+        <a href="{% url "Admin" %}" class="button">Dashboard</a>
+    {% endif %}
     <i class="fa-solid fa-bars" id="menu"></i>
 {% endblock navcontent %}
 {% block sections %}

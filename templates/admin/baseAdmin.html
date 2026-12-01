@@ -144,25 +144,23 @@
                     <div class="versets">
                         <h2>Versets Bibliques</h2>
                         <div class="card">
-                            {% for Verset in Versets  %}
+                            {% for Verset in Versets %}
                                 <div class="box">
                                     <div class="contents">
-                                        <h3>{{Verset.theme}}</h3>
-                                        <p>{{Verset.personnage}}</p>
-                                        <p>{{Verset.date_publiee}}</p>
-                                        <p>{{Verset.description}}</p>
+                                        <h3>{{ Verset.theme }}</h3>
+                                        <p>{{ Verset.personnage }}</p>
+                                        <p>{{ Verset.date_publiee }}</p>
+                                        <p>{{ Verset.description }}</p>
                                         <div class="icon_btns">
                                             <i class="fa-solid fa-trash"></i>
                                             <i class="fa-solid fa-pencil"></i>
                                         </div>
                                     </div>
-
-                                    {% empty %}
-                                        <p>Aucun verset à afficher.</p>
                                 </div>
+                            {% empty %}
+                                <p>Aucun verset à afficher.</p>
                             {% endfor %}
                         </div>
-                    </div>
                     </div>
                     
                 </section>

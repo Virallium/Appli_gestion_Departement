@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from .models import Activites, Membres, versets, Messages
+from AuthentificationApp.models import Profil
 from .form import CustomMembers, CustomActivities, CustomVersets,ChangePassword
 import folium
 from django.contrib.auth.decorators import login_required
@@ -109,7 +110,8 @@ def accueil_view(request):
     })
 @login_required
 def Communaute(request):
-    return render(request,'pages/Communaute.html')
+    mon_profil= Profil.objects.get(user=request.user)
+    return render(request,'pages/Communaute.html', {'profil':mon_profil})
 
 
 def Politiques(request):

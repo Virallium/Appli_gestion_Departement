@@ -73,7 +73,11 @@
                             <li><a href="{% url "Accueil" %}" class="activelink">Accueil</a></li>
                             <li><a href="{% url "Communaute" %}">Communauté</a></li>
                             <li><a href="{% url "voirplus" %}">Activités</a></li>
+                            {% if not profil %}
+                                <p></p>
+                            {% else %}
                             <li><a href="{% url "profil" %}">Profil</a></li>
+                            {% endif %}
                         </ul>
                         {% if user.is_authenticated %}
                             <form method="POST" action="{% url "logout" %}">

@@ -410,9 +410,9 @@ body {
 .published_versets {
   counter-reset: verset;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.8rem;
-  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 1.5rem;
+  width: auto;
 }
 .published_versets .box {
   counter-increment: verset;
