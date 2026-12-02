@@ -33,7 +33,7 @@ def admin(request):
     activites=Activites.objects.all()
     membres=Membres.objects.all()
     verset_bibl=versets.objects.all()
-    if not request.user.is_superuser:
+    if not request.user.is_staff:
         raise PermissionDenied
     
 

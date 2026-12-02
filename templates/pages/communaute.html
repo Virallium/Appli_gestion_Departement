@@ -22,7 +22,7 @@
         {% csrf_token %}
         <button type="submit" class="button">Déconnexion</button>
     </form>
-    {% if user.is_superuser %}
+    {% if user.is_staff %}
         <a href="{% url "Admin" %}" class="button">Dashboard</a>
     {% endif %}
     <i class="fa-solid fa-bars" id="menu"></i>
