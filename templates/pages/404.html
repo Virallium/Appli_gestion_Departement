@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Page introuvable - Le Cénacle{% endblock title %}
+
+{% block csslink %}
+<link rel="stylesheet" href="{% static 'style/404.css' %}">
+{% endblock csslink %}
+
+{% block animate %}
+<script src="{% static 'js/style.js' %}" defer></script>
+{% endblock animate %}
+
+{% block navcontent %}
+<a href="{% url 'Accueil' %}" class="button">Accueil</a>
+{% endblock navcontent %}
+
+{% block sections %}
+<section class="error-404" aria-labelledby="error-title">
+    <div class="error-orb error-orb--one"></div>
+    <div class="error-orb error-orb--two"></div>
+
+    <div class="error-card">
+        <div class="error-code" aria-hidden="true">
+            <span>4</span>
+            <span class="error-code__center"><i class="fa-solid fa-book-open"></i></span>
+            <span>4</span>
+        </div>
+
+        <p class="error-eyebrow">Erreur 404</p>
+        <h1 id="error-title">Cette page s'est égarée.</h1>
+        <p class="error-message">
+            La page que vous recherchez n'existe pas ou a été déplacée.
+            Vous pouvez revenir à l'accueil pour poursuivre votre parcours.
+        </p>
+
+        <div class="error-actions">
+            <a href="{% url 'Accueil' %}" class="error-button error-button--primary">
+                <i class="fa-solid fa-house"></i>
+                Retour à l'accueil
+            </a>
+            <a href="javascript:history.back()" class="error-button error-button--secondary">
+                <i class="fa-solid fa-arrow-left"></i>
+                Page précédente
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock sections %}

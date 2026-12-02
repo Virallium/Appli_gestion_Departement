@@ -135,3 +135,5 @@ def chg_pw(request, pk):
             form.save()
 
     
+def error_404_view(request, exception):
+    return render(request, 'pages/404.html', status=404)
